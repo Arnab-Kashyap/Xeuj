@@ -4,6 +4,9 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import userRoutes from "./routes/userRoutes.js";
 import complaintRoutes from "./routes/complaintRoutes.js";
+import adminAuthRoutes from "./routes/adminAuthRoutes.js";
+
+
 
 dotenv.config();
 
@@ -19,6 +22,7 @@ app.use(
 );
 
 app.use(express.json());
+app.use("/api/admin", adminAuthRoutes);
 
 app.get("/", (req, res) => {
   res.send("Xeuj Backend Running");

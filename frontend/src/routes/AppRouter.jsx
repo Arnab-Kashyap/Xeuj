@@ -6,23 +6,36 @@ import ReportIssue from "../pages/ReportIssue";
 import TrackComplaint from "../pages/TrackComplaint";
 import About from "../pages/About";
 import Contact from "../pages/Contact";
-import AccessChoice from "../pages/AccessChoice";
-import AdminLogin from "../pages/AdminLogin";
+import AccessPage from "../pages/AccessPage";
 import AdminDashboard from "../pages/AdminDashboard";
 import AdminComplaintDetails from "../pages/AdminComplaintDetails";
 import ComplaintDetails from "../pages/ComplaintDetails";
+import AdminRoute from "../components/AdminRoute";
 
 function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/access" element={<AccessChoice />} />
-        <Route path="/login" element={<AccessChoice initialView="citizen" />} />
-        <Route path="/register" element={<AccessChoice />} />
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/complaint/:id" element={<AdminComplaintDetails />} />
+        <Route path="/login" element={<AccessPage />} />
+        <Route path="/register" element={<AccessPage initialTab="signup" />} />
+        <Route path="/access" element={<AccessPage />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <AdminRoute>
+              <AdminDashboard />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/complaint/:id"
+          element={
+            <AdminRoute>
+              <AdminComplaintDetails />
+            </AdminRoute>
+          }
+        />
         <Route path="/complaints/:id" element={<ComplaintDetails />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/report" element={<ReportIssue />} />

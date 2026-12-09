@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { SignIn, SignUp } from "@clerk/clerk-react";
-import { ArrowLeft, ChevronRight, Leaf, Lock, ShieldCheck, UserRound } from "lucide-react";
+import { SignIn, SignUp, useAuth } from "@clerk/clerk-react";
+import { ArrowLeft, Leaf, Lock } from "lucide-react";
+import { setAdminToken } from "../utils/adminAuth";
+
+const API_BASE = "http://localhost:5000/api/admin";
+const CITIZEN_HOME = "/track";
 
 const clerkAppearance = {
   variables: {
@@ -21,40 +25,50 @@ const clerkAppearance = {
   },
 };
 
-const accessOptions = [
-  {
-    key: "citizen",
-    title: "Citizen",
-    description: "Report issues and track complaints",
-    icon: UserRound,
-  },
-  {
-    key: "admin",
-    title: "Admin",
-    description: "Manage complaints and departments",
-    icon: ShieldCheck,
-  },
-];
-
 const authTabs = [
   { key: "signin", label: "Sign In" },
   { key: "signup", label: "Sign Up" },
 ];
 
-function AccessChoice({ initialView = "choose", initialTab = "signin" }) {
+function AccessPage({ initialTab = "signin" }) {
   const navigate = useNavigate();
-  const [view, setView] = useState(initialView);
+  const { isLoaded, isSignedIn, getToken } = useAuth();
   const [tab, setTab] = useState(initialTab);
 
-  const isCitizen = view === "citizen";
+  useEffect(() => {
+    if (!isLoaded || !isSignedIn) return;
 
-  const handleOption = (key) => {
-    if (key === "admin") {
-      navigate("/admin/login");
-      return;
-    }
-    setView("citizen");
-  };
+    let cancelled = false;
+
+    const routeSignedInUser = async () => {
+      try {
+        const sessionToken = await getToken();
+
+        const res = await fetch(`${API_BASE}/session`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${sessionToken}` },
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (cancelled) return;
+          setAdminToken(data.token);
+          navigate("/admin/dashboard", { replace: true });
+          return;
+        }
+      } catch (error) {
+        console.error("Session check failed:", error);
+      }
+
+      if (!cancelled) navigate(CITIZEN_HOME, { replace: true });
+    };
+
+    routeSignedInUser();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoaded, isSignedIn, getToken, navigate]);
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#F5F3EC]">
@@ -116,13 +130,15 @@ function AccessChoice({ initialView = "choose", initialTab = "signin" }) {
                   Welcome Back
                 </h2>
                 <p className="mt-2 text-[#31583B]/70">
-                  {isCitizen
-                    ? "Sign in to continue to the Civic Portal"
-                    : "Choose your access type to continue"}
+                  Sign in to continue to the Civic Portal
                 </p>
               </div>
 
-              {isCitizen ? (
+              {isSignedIn ? (
+                <p className="mt-10 text-center text-[#31583B]/80">
+                  Signing you in...
+                </p>
+              ) : (
                 <div className="mt-8">
                   <div className="flex">
                     {authTabs.map((item) => (
@@ -155,70 +171,14 @@ function AccessChoice({ initialView = "choose", initialTab = "signin" }) {
                       />
                     )}
                   </div>
-
-                  <div className="mt-6 text-center">
-                    <button
-                      onClick={() => setView("choose")}
-                      className="text-sm font-medium text-[#31583B] hover:text-[#202923] transition"
-                    >
-                      Back to access options
-                    </button>
-                  </div>
                 </div>
-              ) : (
-                <>
-                  <div className="mt-8 space-y-4">
-                    {accessOptions.map((option) => {
-                      const Icon = option.icon;
-
-                      return (
-                        <button
-                          key={option.key}
-                          onClick={() => handleOption(option.key)}
-                          className="group flex w-full items-center gap-5 rounded-2xl border border-[#E8EBDF] bg-[#FAF9F4] p-5 text-left transition hover:border-[#31583B] hover:shadow-md"
-                        >
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#E8EBDF]">
-                            <Icon size={24} className="text-[#31583B]" />
-                          </div>
-
-                          <div className="flex-1">
-                            <p className="text-xl font-serif font-light text-[#31583B]">
-                              {option.title}
-                            </p>
-                            <p className="mt-1 text-sm text-[#31583B]/70">
-                              {option.description}
-                            </p>
-                          </div>
-
-                          <ChevronRight
-                            size={20}
-                            className="shrink-0 text-[#31583B] transition group-hover:translate-x-1"
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="my-8 flex items-center gap-4">
-                    <span className="h-px flex-1 bg-[#E8EBDF]" />
-                    <span className="text-sm text-[#31583B]/60">or</span>
-                    <span className="h-px flex-1 bg-[#E8EBDF]" />
-                  </div>
-
-                  <p className="flex items-center justify-center gap-2 text-sm text-[#31583B]/70">
-                    <Lock size={14} />
-                    Secure login with Clerk
-                  </p>
-                </>
               )}
             </div>
 
-            {isCitizen && (
-              <div className="flex items-center justify-center gap-2 border-t border-[#E8EBDF] px-8 py-4 text-xs text-[#31583B]/70">
-                <Lock size={13} />
-                Your data is secure with Clerk
-              </div>
-            )}
+            <div className="flex items-center justify-center gap-2 border-t border-[#E8EBDF] px-8 py-4 text-xs text-[#31583B]/70">
+              <Lock size={13} />
+              Your data is secure with Clerk
+            </div>
           </div>
         </div>
 
@@ -235,4 +195,4 @@ function AccessChoice({ initialView = "choose", initialTab = "signin" }) {
   );
 }
 
-export default AccessChoice;
+export default AccessPage;
