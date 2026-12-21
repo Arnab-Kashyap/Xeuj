@@ -1,2 +1,23 @@
 @layer theme, base, clerk, components, utilities;
 @import "tailwindcss";
+
+@media (max-height: 860px) {
+  .access-page .cl-formFieldInput,
+  .access-page .cl-socialButtonsBlockButton,
+  .access-page .cl-formButtonPrimary {
+    height: 2.5rem !important;
+  }
+
+  .access-page .cl-formFieldLabel {
+    font-size: 0.8rem;
+  }
+
+  .access-page .cl-main,
+  .access-page .cl-form {
+    gap: 0.75rem !important;
+  }
+
+  .access-page .cl-dividerRow {
+    margin: 0.5rem 0 !important;
+  }
+}

@@ -1,8 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SignIn, SignUp, useAuth } from "@clerk/clerk-react";
-import { ArrowLeft, Lock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { setAdminToken } from "../utils/adminAuth";
 
 const API_BASE = "http://localhost:5000/api/admin";
@@ -17,7 +16,7 @@ const clerkAppearance = {
     colorInputBackground: "#FFFFFF",
     colorInputText: "#202923",
     borderRadius: "0.625rem",
-    fontSize: "0.95rem",
+    fontSize: "0.9rem",
   },
   elements: {
     rootBox: "w-full overflow-visible",
@@ -29,17 +28,17 @@ const clerkAppearance = {
     form: "w-full overflow-visible",
     formField: "w-full",
     formFieldInput:
-      "h-11 w-full !box-border rounded-lg border border-[#D9DDD0] bg-white px-3 text-[#202923] shadow-none focus:border-[#31583B] focus:ring-0",
+      "h-10 xl:h-11 w-full !box-border rounded-lg border border-[#D9DDD0] bg-white px-3 text-sm text-[#202923] shadow-none focus:border-[#31583B] focus:ring-0",
     formFieldLabel: "text-[#31583B] font-medium text-sm",
-    formFieldAction: "text-[#31583B]",
+    formFieldAction: "text-[#31583B] text-sm",
     socialButtonsBlockButton:
-      "h-11 w-full !box-border rounded-lg border border-[#D9DDD0] bg-white text-[#31583B] font-medium shadow-none hover:bg-[#F5F3EC] hover:border-[#31583B]",
-    socialButtonsBlockButtonText: "font-medium text-[#31583B]",
+      "h-10 xl:h-11 w-full !box-border rounded-lg border border-[#D9DDD0] bg-white text-[#31583B] font-medium text-sm shadow-none hover:bg-[#F5F3EC] hover:border-[#31583B]",
+    socialButtonsBlockButtonText: "font-medium text-[#31583B] text-sm",
     dividerRow: "w-full",
     dividerLine: "bg-[#E8EBDF]",
     dividerText: "text-[#31583B]/60 text-xs uppercase tracking-wider",
     formButtonPrimary:
-      "h-11 w-full !box-border rounded-lg bg-[#31583B] hover:bg-[#263D30] normal-case text-sm font-medium shadow-none",
+      "h-10 xl:h-11 w-full !box-border rounded-lg bg-[#31583B] hover:bg-[#263D30] normal-case text-sm font-medium shadow-none",
     lastAuthenticationStrategyBadge: "!hidden",
   },
 };
@@ -56,7 +55,7 @@ const cardHeadings = {
   },
   signup: {
     title: "Create your account",
-    subtitle: "Join the Civic Portal to report issues and track progress",
+    subtitle: null,
   },
 };
 
@@ -82,7 +81,6 @@ function AccessPage({ initialTab = "signin" }) {
         if (res.ok) {
           const data = await res.json();
           if (cancelled) return;
-
           setAdminToken(data.token);
           navigate("/admin/dashboard", { replace: true });
           return;
@@ -104,22 +102,21 @@ function AccessPage({ initialTab = "signin" }) {
   const heading = cardHeadings[tab];
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#F5F3EC]">
+    <div className="access-page relative flex min-h-screen flex-col overflow-hidden bg-[#F5F3EC]">
       <img
         src="/images/xeuj-hero-bg.jpg"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-bottom opacity-70"
       />
-
       <div className="absolute inset-0 bg-gradient-to-r from-[#F5F3EC] via-[#F5F3EC]/40 to-transparent" />
 
-      <div className="relative z-10 flex flex-1 flex-col px-6 py-8 md:px-12">
+      <div className="relative z-10 flex flex-1 flex-col px-6 py-4 md:px-12 xl:py-6">
         <header className="flex items-center justify-between">
           <img
             src="/images/xeuj-logo-navbar-transparent.png"
             alt="Xeuj"
-            className="h-14 w-auto"
+            className="h-10 xl:h-14 w-auto"
           />
 
           <Link
@@ -131,52 +128,53 @@ function AccessPage({ initialTab = "signin" }) {
           </Link>
         </header>
 
-        <div className="grid flex-1 items-center gap-12 py-12 lg:grid-cols-2">
+        <div className="grid flex-1 items-center gap-10 py-4 lg:grid-cols-2 xl:py-6">
           <div className="max-w-xl">
-            <div className="mb-6 flex items-center gap-4">
+            <div className="mb-5 flex items-center gap-4">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#31583B]">
                 Civic Portal
               </p>
               <span className="h-px w-16 bg-[#31583B]/40" />
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-serif font-light leading-tight text-[#31583B]">
+            <h1 className="text-4xl xl:text-5xl 2xl:text-6xl font-serif font-light leading-tight text-[#31583B]">
               Together for
               <br />
               a Cleaner, Greener City
             </h1>
 
-            <p className="mt-6 text-lg text-[#31583B]/80">
+            <p className="mt-5 text-base xl:text-lg text-[#31583B]/80">
               Report issues, track progress,
               <br />
               and help build a better community.
             </p>
           </div>
 
-          <div className="w-full max-w-md justify-self-center rounded-2xl bg-white shadow-[0_20px_60px_-15px_rgba(49,88,59,0.25)] ring-1 ring-[#E8EBDF]">
-            <div className="p-8 md:p-10">
+          <div className="w-full max-w-[400px] xl:max-w-md justify-self-center rounded-2xl bg-white shadow-[0_20px_60px_-15px_rgba(49,88,59,0.25)] ring-1 ring-[#E8EBDF]">
+            <div className="p-5 xl:p-8 2xl:p-10">
               <div className="text-center">
-                <h2 className="text-4xl font-serif font-light text-[#31583B]">
+                <h2 className="text-3xl xl:text-4xl font-serif font-light text-[#31583B]">
                   {heading.title}
                 </h2>
-
-                <p className="mt-2 text-[#31583B]/70">
-                  {heading.subtitle}
-                </p>
+                {heading.subtitle && (
+                  <p className="mt-1.5 text-sm xl:text-base text-[#31583B]/70">
+                    {heading.subtitle}
+                  </p>
+                )}
               </div>
 
               {isSignedIn ? (
-                <p className="mt-10 text-center text-[#31583B]/80">
+                <p className="mt-8 text-center text-[#31583B]/80">
                   Signing you in...
                 </p>
               ) : (
-                <div className="mt-8">
+                <div className="mt-5 xl:mt-7">
                   <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F5F3EC] p-1">
                     {authTabs.map((item) => (
                       <button
                         key={item.key}
                         onClick={() => setTab(item.key)}
-                        className={`rounded-lg py-2 text-sm font-medium transition ${
+                        className={`rounded-lg py-1.5 xl:py-2 text-sm font-medium transition ${
                           tab === item.key
                             ? "bg-white text-[#31583B] shadow-sm"
                             : "text-[#31583B]/60 hover:text-[#31583B]"
@@ -187,7 +185,7 @@ function AccessPage({ initialTab = "signin" }) {
                     ))}
                   </div>
 
-                  <div className="mt-6">
+                  <div className="mt-4 xl:mt-6">
                     {tab === "signin" ? (
                       <SignIn
                         key="signin"
@@ -206,11 +204,6 @@ function AccessPage({ initialTab = "signin" }) {
                   </div>
                 </div>
               )}
-            </div>
-
-            <div className="flex items-center justify-center gap-2 rounded-b-2xl border-t border-[#E8EBDF] bg-[#FAF9F4] px-8 py-4 text-xs text-[#31583B]/70">
-              <Lock size={13} />
-              Your data is secure with Clerk
             </div>
           </div>
         </div>
