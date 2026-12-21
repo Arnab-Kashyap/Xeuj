@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SignIn, SignUp, useAuth } from "@clerk/clerk-react";
-import { ArrowLeft, Leaf, Lock } from "lucide-react";
+import { ArrowLeft, Lock } from "lucide-react";
 import { setAdminToken } from "../utils/adminAuth";
 
 const API_BASE = "http://localhost:5000/api/admin";
@@ -11,18 +11,36 @@ const CITIZEN_HOME = "/track";
 const clerkAppearance = {
   variables: {
     colorPrimary: "#31583B",
-    colorBackground: "#FAF9F4",
-    colorText: "#31583B",
-    borderRadius: "0.75rem",
+    colorBackground: "#FFFFFF",
+    colorText: "#202923",
+    colorTextSecondary: "#5F6B63",
+    colorInputBackground: "#FFFFFF",
+    colorInputText: "#202923",
+    borderRadius: "0.625rem",
+    fontSize: "0.95rem",
   },
   elements: {
-    rootBox: "w-full",
-    cardBox: "!shadow-none !border-0 !bg-transparent !rounded-none w-full",
-    card: "!shadow-none !border-0 !bg-transparent !p-0 w-full",
+    rootBox: "w-full overflow-visible",
+    cardBox: "!shadow-none !border-0 !bg-transparent !rounded-none w-full overflow-visible",
+    card: "!shadow-none !border-0 !bg-transparent !p-0 w-full overflow-visible",
     header: "!hidden",
     footer: "!hidden",
-    formButtonPrimary: "bg-[#31583B] hover:bg-[#263D30]",
-    socialButtonsBlockButton: "border-[#E8EBDF] hover:border-[#31583B]",
+    main: "w-full overflow-visible",
+    form: "w-full overflow-visible",
+    formField: "w-full",
+    formFieldInput:
+      "h-11 w-full !box-border rounded-lg border border-[#D9DDD0] bg-white px-3 text-[#202923] shadow-none focus:border-[#31583B] focus:ring-0",
+    formFieldLabel: "text-[#31583B] font-medium text-sm",
+    formFieldAction: "text-[#31583B]",
+    socialButtonsBlockButton:
+      "h-11 w-full !box-border rounded-lg border border-[#D9DDD0] bg-white text-[#31583B] font-medium shadow-none hover:bg-[#F5F3EC] hover:border-[#31583B]",
+    socialButtonsBlockButtonText: "font-medium text-[#31583B]",
+    dividerRow: "w-full",
+    dividerLine: "bg-[#E8EBDF]",
+    dividerText: "text-[#31583B]/60 text-xs uppercase tracking-wider",
+    formButtonPrimary:
+      "h-11 w-full !box-border rounded-lg bg-[#31583B] hover:bg-[#263D30] normal-case text-sm font-medium shadow-none",
+    lastAuthenticationStrategyBadge: "!hidden",
   },
 };
 
@@ -30,6 +48,17 @@ const authTabs = [
   { key: "signin", label: "Sign In" },
   { key: "signup", label: "Sign Up" },
 ];
+
+const cardHeadings = {
+  signin: {
+    title: "Welcome Back",
+    subtitle: "Sign in to continue to the Civic Portal",
+  },
+  signup: {
+    title: "Create your account",
+    subtitle: "Join the Civic Portal to report issues and track progress",
+  },
+};
 
 function AccessPage({ initialTab = "signin" }) {
   const navigate = useNavigate();
@@ -53,6 +82,7 @@ function AccessPage({ initialTab = "signin" }) {
         if (res.ok) {
           const data = await res.json();
           if (cancelled) return;
+
           setAdminToken(data.token);
           navigate("/admin/dashboard", { replace: true });
           return;
@@ -71,6 +101,8 @@ function AccessPage({ initialTab = "signin" }) {
     };
   }, [isLoaded, isSignedIn, getToken, navigate]);
 
+  const heading = cardHeadings[tab];
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#F5F3EC]">
       <img
@@ -79,6 +111,7 @@ function AccessPage({ initialTab = "signin" }) {
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-bottom opacity-70"
       />
+
       <div className="absolute inset-0 bg-gradient-to-r from-[#F5F3EC] via-[#F5F3EC]/40 to-transparent" />
 
       <div className="relative z-10 flex flex-1 flex-col px-6 py-8 md:px-12">
@@ -86,7 +119,7 @@ function AccessPage({ initialTab = "signin" }) {
           <img
             src="/images/xeuj-logo-navbar-transparent.png"
             alt="Xeuj"
-            className="h-9 w-auto"
+            className="h-14 w-auto"
           />
 
           <Link
@@ -120,18 +153,15 @@ function AccessPage({ initialTab = "signin" }) {
             </p>
           </div>
 
-          <div className="w-full max-w-md justify-self-center rounded-3xl border border-[#E8EBDF] bg-[#FAF9F4]/95 shadow-sm backdrop-blur">
+          <div className="w-full max-w-md justify-self-center rounded-2xl bg-white shadow-[0_20px_60px_-15px_rgba(49,88,59,0.25)] ring-1 ring-[#E8EBDF]">
             <div className="p-8 md:p-10">
               <div className="text-center">
-                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#E8EBDF]">
-                  <Leaf size={28} className="text-[#31583B]" />
-                </div>
-
                 <h2 className="text-4xl font-serif font-light text-[#31583B]">
-                  Welcome Back
+                  {heading.title}
                 </h2>
+
                 <p className="mt-2 text-[#31583B]/70">
-                  Sign in to continue to the Civic Portal
+                  {heading.subtitle}
                 </p>
               </div>
 
@@ -141,15 +171,15 @@ function AccessPage({ initialTab = "signin" }) {
                 </p>
               ) : (
                 <div className="mt-8">
-                  <div className="flex">
+                  <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F5F3EC] p-1">
                     {authTabs.map((item) => (
                       <button
                         key={item.key}
                         onClick={() => setTab(item.key)}
-                        className={`flex-1 border-b-2 pb-3 text-sm font-medium transition ${
+                        className={`rounded-lg py-2 text-sm font-medium transition ${
                           tab === item.key
-                            ? "border-[#31583B] text-[#31583B]"
-                            : "border-[#E8EBDF] text-[#31583B]/60 hover:text-[#31583B]"
+                            ? "bg-white text-[#31583B] shadow-sm"
+                            : "text-[#31583B]/60 hover:text-[#31583B]"
                         }`}
                       >
                         {item.label}
@@ -178,21 +208,12 @@ function AccessPage({ initialTab = "signin" }) {
               )}
             </div>
 
-            <div className="flex items-center justify-center gap-2 border-t border-[#E8EBDF] px-8 py-4 text-xs text-[#31583B]/70">
+            <div className="flex items-center justify-center gap-2 rounded-b-2xl border-t border-[#E8EBDF] bg-[#FAF9F4] px-8 py-4 text-xs text-[#31583B]/70">
               <Lock size={13} />
               Your data is secure with Clerk
             </div>
           </div>
         </div>
-
-        <footer className="flex items-center gap-4 border-t border-[#E8EBDF] pt-6 text-sm text-[#31583B]/80">
-          <Leaf size={16} className="text-[#31583B]" />
-          <span>Civic Portal</span>
-          <span className="hidden h-px flex-1 bg-[#E8EBDF] md:block" />
-          <span className="hidden italic md:block">
-            Together for a better community.
-          </span>
-        </footer>
       </div>
     </div>
   );
