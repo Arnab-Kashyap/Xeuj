@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SignIn, SignUp, useAuth } from "@clerk/clerk-react";
@@ -161,12 +162,14 @@ function AccessPage({ initialTab = "signin" }) {
                       <SignIn
                         key="signin"
                         routing="virtual"
+                        forceRedirectUrl="/login"
                         appearance={clerkAppearance}
                       />
                     ) : (
                       <SignUp
                         key="signup"
                         routing="virtual"
+                        forceRedirectUrl="/login"
                         appearance={clerkAppearance}
                       />
                     )}
