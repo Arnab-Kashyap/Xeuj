@@ -1,13 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import gsap from "gsap";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  ArrowLeft,
-  MousePointerClick,
-  Sparkles,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Reveal from "../components/Reveal";
 
 const NEAR_X = 540;
@@ -42,24 +35,6 @@ const steps = [
     description: "Stay informed when the issue is solved.",
     image: "/images/how-it-works/step-04-get-resolution.webp",
     alt: "Street after the complaint was resolved",
-  },
-];
-
-const hints = [
-  {
-    icon: MousePointerClick,
-    title: "Click on a step",
-    text: "See the details for that step.",
-  },
-  {
-    icon: ArrowLeft,
-    title: "Previous steps move left",
-    text: "The current step slides in with a smooth animation.",
-  },
-  {
-    icon: Sparkles,
-    title: "Next steps stay in queue",
-    text: "They appear with a subtle effect, ready for the next click.",
   },
 ];
 
@@ -239,13 +214,6 @@ function HowItWorks() {
                   <p className="mt-3 leading-relaxed text-[#7C857C]">
                     {step.description}
                   </p>
-
-                  <span className="mt-6 inline-flex items-center gap-3 text-sm text-[#7C857C]">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#31583B] text-white">
-                      <ArrowRight size={14} />
-                    </span>
-                    Learn more
-                  </span>
                 </div>
 
                 <div className="w-[46%] p-4">
@@ -305,31 +273,6 @@ function HowItWorks() {
           >
             <ChevronRight size={20} />
           </button>
-        </div>
-
-        <div className="mx-auto mt-20 flex max-w-4xl flex-col items-start gap-8 md:flex-row md:items-start md:justify-between">
-          {hints.map((hint, index) => {
-            const Icon = hint.icon;
-            return (
-              <div key={hint.title} className="flex items-start gap-4 md:w-1/3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E8EBDF]/70 text-[#3B6FD0]">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <p className="font-medium text-[#202923]">{hint.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#7C857C]">
-                    {hint.text}
-                  </p>
-                </div>
-                {index < hints.length - 1 && (
-                  <ArrowRight
-                    size={16}
-                    className="ml-auto mt-4 hidden shrink-0 text-[#B5BCB0] md:block"
-                  />
-                )}
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>
