@@ -17,30 +17,26 @@ function Navbar() {
 
   const navLinkClass = ({ isActive }) =>
     `transition text-sm font-medium ${
-      isActive
-        ? "text-green-700"
-        : "text-gray-700 hover:text-green-700"
+      isActive ? "text-green-700" : "text-gray-700 hover:text-green-700"
     }`;
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+    <nav className="fixed top-0 left-0 right-0 z-50 px-3 py-3 md:px-6 md:py-4">
       <div
-        className={`max-w-6xl mx-auto transition-all duration-500 rounded-2xl ${
+        className={`mx-auto max-w-7xl transition-all duration-500 rounded-2xl ${
           isScrolled
             ? "backdrop-blur-xl bg-white/40 border border-white/30 shadow-lg"
             : "backdrop-blur-0 bg-transparent border border-transparent"
         }`}
       >
-        <div className="px-6 py-3 flex items-center justify-between">
-          <Link
-            to="/"
-            className="flex items-center gap-2"
-            onClick={() => setMenuOpen(false)}
-          >
+        <div className="flex items-center justify-between px-4 py-2 md:px-6 md:py-3">
+          <Link to="/" className="flex items-center gap-2" onClick={closeMenu}>
             <img
               src="/images/xeuj-logo-navbar-transparent.png"
               alt="Xeuj Logo"
-              className="h-10 w-auto"
+              className="h-9 w-auto md:h-11"
             />
           </Link>
 
@@ -82,6 +78,7 @@ function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             className="md:hidden p-2 rounded-lg hover:bg-white/20 transition"
           >
             <span className="text-2xl text-gray-800">
@@ -91,32 +88,20 @@ function Navbar() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t border-white/20 px-6 py-4 space-y-3">
-            <NavLink
-              to="/"
-              onClick={() => setMenuOpen(false)}
-              className={navLinkClass}
-            >
+          <div className="md:hidden border-t border-white/20 px-4 py-4 space-y-3">
+            <NavLink to="/" onClick={closeMenu} className={navLinkClass}>
               <div className="px-3 py-2 rounded-lg hover:bg-white/20 transition">
                 Home
               </div>
             </NavLink>
 
-            <NavLink
-              to="/track"
-              onClick={() => setMenuOpen(false)}
-              className={navLinkClass}
-            >
+            <NavLink to="/track" onClick={closeMenu} className={navLinkClass}>
               <div className="px-3 py-2 rounded-lg hover:bg-white/20 transition">
                 Track
               </div>
             </NavLink>
 
-            <NavLink
-              to="/report"
-              onClick={() => setMenuOpen(false)}
-              className={navLinkClass}
-            >
+            <NavLink to="/report" onClick={closeMenu} className={navLinkClass}>
               <div className="px-3 py-2 rounded-lg hover:bg-white/20 transition">
                 Report
               </div>
@@ -126,7 +111,7 @@ function Navbar() {
               <SignedIn>
                 <Link
                   to="/report"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="block bg-green-700 hover:bg-green-800 text-white text-center px-5 py-2 rounded-full font-semibold transition"
                 >
                   Report Issue
@@ -139,7 +124,7 @@ function Navbar() {
               <SignedOut>
                 <Link
                   to="/register"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="block bg-green-700 hover:bg-green-800 text-white text-center px-5 py-2 rounded-full font-semibold transition"
                 >
                   Get Started

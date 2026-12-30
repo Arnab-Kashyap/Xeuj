@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sprout } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Reveal from "../components/Reveal";
 
 const InstagramIcon = (props) => (
@@ -54,15 +54,16 @@ function Footer() {
 
   return (
     <footer className="w-full bg-[#263D30] text-[#F5F3EC] relative z-10">
-      <div className="max-w-7xl mx-auto px-6 pt-20 pb-10">
+      <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-6 pt-16 pb-10 md:pt-20">
         <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
             <div>
-              <Link to="/" className="inline-flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full border border-[#F5F3EC]/40 flex items-center justify-center">
-                  <Sprout size={22} />
-                </div>
-                <span className="text-3xl font-serif font-light tracking-wide">xeuj</span>
+              <Link to="/" className="inline-block">
+                <img
+                  src="/images/xeuj-logo-navbar-transparent.png"
+                  alt="Xeuj"
+                  className="h-12 w-auto brightness-0 invert"
+                />
               </Link>
 
               <p className="text-[#F5F3EC]/75 text-sm leading-relaxed mt-6 max-w-xs">
@@ -145,10 +146,10 @@ function Footer() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <div className="mt-16 pt-8 border-t border-[#F5F3EC]/15 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#F5F3EC]/70">
+          <div className="mt-12 md:mt-16 pt-8 border-t border-[#F5F3EC]/15 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#F5F3EC]/70 text-center md:text-left">
             <p>© {year} Xeuj. All rights reserved.</p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               {taglines.map((text, index) => (
                 <span key={text} className="flex items-center gap-3">
                   {index > 0 && <span className="text-[#F5F3EC]/30">|</span>}

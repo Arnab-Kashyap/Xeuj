@@ -110,8 +110,8 @@ function RecentReports() {
 
   if (loading) {
     return (
-      <section className="w-full bg-[#F5F3EC] py-20 md:py-28 relative z-10">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="w-full bg-[#F5F3EC] py-16 md:py-28 relative z-10">
+        <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-6">
           <div className="flex items-center justify-center py-12">
             <p className="text-[#7C857C]">Loading reports...</p>
           </div>
@@ -125,20 +125,20 @@ function RecentReports() {
   }
 
   return (
-    <section className="w-full bg-[#F5F3EC] py-20 md:py-28 relative z-10">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="w-full bg-[#F5F3EC] py-16 md:py-28 relative z-10">
+      <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-6">
         <Reveal>
-          <div className="flex items-start justify-between gap-6 mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5 mb-10 md:mb-16">
             <div>
               <p className="text-[#31583B] text-xs font-semibold tracking-widest uppercase mb-3">
                 Recent Reports
               </p>
-              <h2 className="text-4xl md:text-5xl font-serif font-light text-[#202923]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-light text-[#202923]">
                 What's being
                 <br />
                 reported?
               </h2>
-              <p className="text-[#7C857C] max-w-md text-lg mt-4">
+              <p className="text-[#7C857C] max-w-md text-base md:text-lg mt-4">
                 Real issues from your community. Reported by people, for a cleaner and safer city.
               </p>
             </div>
@@ -153,7 +153,7 @@ function RecentReports() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {reports.map((report, index) => {
             const category = getCategoryInfo(report.category);
             const status = getStatusInfo(report.status);
@@ -163,7 +163,7 @@ function RecentReports() {
             return (
               <Reveal key={report._id} delay={index * 0.12}>
                 <div className="group bg-[#FAF9F4] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition border border-[#E8EBDF]">
-                  <div className="relative h-56 overflow-hidden bg-[#E8EBDF]">
+                  <div className="relative h-48 md:h-56 overflow-hidden bg-[#E8EBDF]">
                     {report.imageUrl ? (
                       <img
                         src={report.imageUrl}
@@ -186,7 +186,7 @@ function RecentReports() {
                     </div>
                   </div>
 
-                  <div className="p-6">
+                  <div className="p-5 md:p-6">
                     <div className="flex items-center gap-2 mb-3">
                       <CategoryIcon size={18} className="text-[#31583B]" />
                       <span className="text-xs font-semibold text-[#31583B] uppercase tracking-wide">

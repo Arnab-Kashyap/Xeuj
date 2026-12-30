@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import PublicLayout from "../components/PublicLayout";
 import Home from "../pages/Home";
 import Dashboard from "../pages/Dashboard";
 import ReportIssue from "../pages/ReportIssue";
@@ -16,7 +17,18 @@ function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        {/* Pages that use the shared navbar */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/report" element={<ReportIssue />} />
+          <Route path="/track" element={<TrackComplaint />} />
+          <Route path="/complaints/:id" element={<ComplaintDetails />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Route>
+
+        {/* Pages without the shared navbar */}
         <Route path="/login" element={<AccessPage />} />
         <Route path="/register" element={<AccessPage initialTab="signup" />} />
         <Route path="/access" element={<AccessPage />} />
@@ -36,12 +48,6 @@ function AppRouter() {
             </AdminRoute>
           }
         />
-        <Route path="/complaints/:id" element={<ComplaintDetails />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/report" element={<ReportIssue />} />
-        <Route path="/track" element={<TrackComplaint />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>
   );

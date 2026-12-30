@@ -79,34 +79,34 @@ function Hero() {
 
       <div
         ref={contentRef}
-        className="relative h-full w-full flex flex-col items-center justify-center px-6"
+        className="relative h-full w-full flex flex-col items-center justify-center px-6 pt-24 pb-24 md:pt-28 md:pb-20"
       >
         <div ref={introRef} className="max-w-3xl text-center">
-          <h1 className="text-5xl md:text-7xl font-serif font-light text-[#202923] leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-serif font-light text-[#202923] leading-tight mb-5 md:mb-6">
             A better city
             <br />
             begins with you.
           </h1>
 
-          <div className="w-16 h-1 bg-[#7C857C] mx-auto mb-8" />
+          <div className="w-16 h-1 bg-[#7C857C] mx-auto mb-6 md:mb-8" />
 
-          <p className="text-lg md:text-xl text-[#7C857C] mb-12 font-light">
+          <p className="text-base md:text-xl text-[#7C857C] mb-8 md:mb-12 font-light">
             Report road issues and waste problems.
             <br />
             Track progress. See real change.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+          <div className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center mb-0 md:mb-16">
             <Link
               to="/report"
-              className="bg-[#31583B] hover:bg-[#263D30] text-[#FAF9F4] px-8 py-4 rounded-full font-semibold text-center transition shadow-lg hover:shadow-xl transform hover:scale-105 duration-300 flex items-center justify-center gap-2"
+              className="bg-[#31583B] hover:bg-[#263D30] text-[#FAF9F4] px-8 py-3.5 md:py-4 rounded-full font-semibold text-center transition shadow-lg hover:shadow-xl transform hover:scale-105 duration-300 flex items-center justify-center gap-2"
             >
               Report an Issue <span className="text-xl">→</span>
             </Link>
 
             <Link
               to="/track"
-              className="border-2 border-[#31583B] text-[#31583B] hover:bg-[#31583B] hover:text-[#FAF9F4] px-8 py-4 rounded-full font-semibold text-center transition duration-300 flex items-center justify-center gap-2"
+              className="border-2 border-[#31583B] text-[#31583B] hover:bg-[#31583B] hover:text-[#FAF9F4] px-8 py-3.5 md:py-4 rounded-full font-semibold text-center transition duration-300 flex items-center justify-center gap-2"
             >
               Track Complaint <span className="text-xl">→</span>
             </Link>
@@ -114,7 +114,7 @@ function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-8 inset-x-0 flex justify-center z-20 pointer-events-none">
+      <div className="absolute bottom-6 md:bottom-8 inset-x-0 flex justify-center z-20 pointer-events-none">
         <div ref={scrollIndicatorRef} className="flex flex-col items-center gap-2">
           <span className="text-[#7C857C] text-xs tracking-widest uppercase font-light">
             Scroll
