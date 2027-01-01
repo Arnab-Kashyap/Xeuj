@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   BarChart,
@@ -68,6 +68,7 @@ const tooltipStyle = {
 
 function AdminDashboard() {
   const navigate = useNavigate();
+  const complaintsRef = useRef(null);
 
   const [complaints, setComplaints] = useState([]);
   const [analytics, setAnalytics] = useState(null);
@@ -102,6 +103,11 @@ function AdminDashboard() {
   const handleRefresh = () => {
     setRefreshing(true);
     loadDashboard();
+  };
+
+  const handleStatCardClick = (filter) => {
+    setStatus(filter);
+    complaintsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleDepartmentChange = async (id, department) => {
@@ -216,19 +222,19 @@ function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F3EC] px-6 py-8 md:py-10">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center justify-between mb-10">
-          <div className="inline-flex items-center rounded-xl bg-[#31583B] px-4 py-2">
+    <div className="min-h-screen bg-[#F5F3EC] px-4 sm:px-6 py-6 md:py-10">
+      <div className="max-w-6xl 2xl:max-w-[1440px] mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 md:mb-10">
+          <div className="inline-flex w-fit items-center rounded-xl bg-[#31583B] px-4 py-2">
             <img
               src="/images/xeuj-logo-navbar-transparent.png"
               alt="Xeuj"
-              className="h-8 w-auto"
+              className="h-7 md:h-8 w-auto"
             />
           </div>
 
-          <div className="flex items-center gap-4">
-            <p className="hidden sm:block text-xs text-[#31583B]/70 text-right leading-tight">
+          <div className="flex items-center justify-between sm:justify-end gap-4">
+            <p className="text-xs text-[#31583B]/70 leading-tight">
               Last updated
               <br />
               {lastUpdated
@@ -253,23 +259,23 @@ function AdminDashboard() {
           </div>
         </div>
 
-        <div className="mb-8">
-          <h1 className="text-4xl md:text-5xl font-serif font-light text-[#31583B] mb-2">
+        <div className="mb-6 md:mb-8">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-light text-[#31583B] mb-2">
             Admin Dashboard
           </h1>
-          <p className="text-[#31583B]/80 text-lg">
+          <p className="text-[#31583B]/80 text-base md:text-lg">
             Monitor and manage civic complaints
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mb-6 md:mb-8">
           {statCards.map((card) => {
             const Icon = card.icon;
             return (
               <button
                 key={card.label}
-                onClick={() => setStatus(card.filter)}
-                className={`${cardClass} group flex items-center gap-4 p-5 text-left hover:shadow-md transition`}
+                onClick={() => handleStatCardClick(card.filter)}
+                className={`${cardClass} group flex items-center gap-4 p-4 md:p-5 text-left hover:shadow-md transition`}
               >
                 <div
                   className={`h-12 w-12 shrink-0 rounded-xl flex items-center justify-center ${card.iconBg}`}
@@ -279,7 +285,7 @@ function AdminDashboard() {
 
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-[#31583B]/70">{card.label}</p>
-                  <p className="text-3xl font-serif font-light text-[#31583B] mt-1">
+                  <p className="text-2xl md:text-3xl font-serif font-light text-[#31583B] mt-1">
                     {card.value}
                   </p>
                 </div>
@@ -293,13 +299,13 @@ function AdminDashboard() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 mb-8">
-          <div className={`${cardClass} p-6`}>
-            <h2 className="text-2xl font-serif font-light text-[#31583B] mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-5 md:gap-6 mb-6 md:mb-8">
+          <div className={`${cardClass} p-5 md:p-6 min-w-0`}>
+            <h2 className="text-xl md:text-2xl font-serif font-light text-[#31583B] mb-5 md:mb-6">
               Complaint Status
             </h2>
 
-            <div className="h-[300px]">
+            <div className="h-[260px] md:h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={statusChartData}
@@ -341,8 +347,8 @@ function AdminDashboard() {
             </div>
           </div>
 
-          <div className={`${cardClass} p-6`}>
-            <h2 className="text-2xl font-serif font-light text-[#31583B] mb-6">
+          <div className={`${cardClass} p-5 md:p-6 min-w-0`}>
+            <h2 className="text-xl md:text-2xl font-serif font-light text-[#31583B] mb-5 md:mb-6">
               Complaint Categories
             </h2>
 
@@ -356,7 +362,7 @@ function AdminDashboard() {
                       nameKey="name"
                       cx="50%"
                       cy="50%"
-                      outerRadius={100}
+                      outerRadius={90}
                       stroke="#FAF9F4"
                       strokeWidth={2}
                       label={{ fill: "#FAF9F4", fontSize: 12 }}
@@ -392,24 +398,24 @@ function AdminDashboard() {
           </div>
         </div>
 
-        <div className={`${cardClass} p-6 mb-8`}>
-          <div className="flex items-center gap-3 mb-6">
+        <div className={`${cardClass} p-5 md:p-6 mb-6 md:mb-8`}>
+          <div className="flex items-center gap-3 mb-5 md:mb-6">
             <MapPin size={20} className="text-[#31583B]" />
-            <h2 className="text-2xl font-serif font-light text-[#31583B]">
+            <h2 className="text-xl md:text-2xl font-serif font-light text-[#31583B]">
               Complaint Location
             </h2>
           </div>
           <ComplaintHeatmap complaints={analytics?.complaints || []} />
         </div>
 
-        <div className={`${cardClass} overflow-hidden`}>
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-6">
-            <h2 className="text-2xl font-serif font-light text-[#31583B]">
+        <div ref={complaintsRef} className={`${cardClass} overflow-hidden scroll-mt-6`}>
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-5 md:p-6">
+            <h2 className="text-xl md:text-2xl font-serif font-light text-[#31583B]">
               Complaints
             </h2>
 
             <div className="flex flex-col md:flex-row gap-3">
-              <div className="relative md:w-64">
+              <div className="relative w-full md:w-64">
                 <Search
                   size={16}
                   className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#31583B]"
@@ -464,16 +470,16 @@ function AdminDashboard() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+            <table className="w-full min-w-[900px] border-collapse text-sm">
               <thead className="bg-[#EEF0E6] text-[#31583B] text-xs uppercase tracking-wide">
                 <tr>
-                  <th className="px-6 py-3 text-left font-semibold">#</th>
-                  <th className="px-6 py-3 text-left font-semibold">Title</th>
-                  <th className="px-6 py-3 text-left font-semibold">Category</th>
-                  <th className="px-6 py-3 text-left font-semibold">Location</th>
-                  <th className="px-6 py-3 text-left font-semibold">Department</th>
-                  <th className="px-6 py-3 text-left font-semibold">Status</th>
-                  <th className="px-6 py-3 text-left font-semibold">Actions</th>
+                  <th className="px-4 md:px-6 py-3 text-left font-semibold">#</th>
+                  <th className="px-4 md:px-6 py-3 text-left font-semibold">Title</th>
+                  <th className="px-4 md:px-6 py-3 text-left font-semibold">Category</th>
+                  <th className="px-4 md:px-6 py-3 text-left font-semibold">Location</th>
+                  <th className="px-4 md:px-6 py-3 text-left font-semibold">Department</th>
+                  <th className="px-4 md:px-6 py-3 text-left font-semibold">Status</th>
+                  <th className="px-4 md:px-6 py-3 text-left font-semibold">Actions</th>
                 </tr>
               </thead>
 
@@ -484,17 +490,17 @@ function AdminDashboard() {
                       key={complaint._id}
                       className="border-t border-[#E8EBDF] hover:bg-[#F5F3EC]/70 transition"
                     >
-                      <td className="px-6 py-4 text-[#31583B]/70">{index + 1}</td>
+                      <td className="px-4 md:px-6 py-4 text-[#31583B]/70">{index + 1}</td>
 
-                      <td className="px-6 py-4 font-medium">{complaint.title}</td>
+                      <td className="px-4 md:px-6 py-4 font-medium">{complaint.title}</td>
 
-                      <td className="px-6 py-4">{complaint.category}</td>
+                      <td className="px-4 md:px-6 py-4">{complaint.category}</td>
 
-                      <td className="px-6 py-4 max-w-xs">
+                      <td className="px-4 md:px-6 py-4 max-w-xs">
                         <p className="truncate">{complaint.location}</p>
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="px-4 md:px-6 py-4">
                         <select
                           value={complaint.department || "Pending"}
                           onChange={(e) =>
@@ -510,7 +516,7 @@ function AdminDashboard() {
                         </select>
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="px-4 md:px-6 py-4">
                         <div className="relative inline-flex items-center">
                           <span
                             className={`pointer-events-none absolute left-3 h-2 w-2 rounded-full ${
@@ -537,7 +543,7 @@ function AdminDashboard() {
                         </div>
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="px-4 md:px-6 py-4">
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => navigate(`/admin/complaint/${complaint._id}`)}
