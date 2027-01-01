@@ -123,11 +123,18 @@ function TrackComplaint() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F3EC] px-6">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F3EC] px-6 pt-28">
         <div className="bg-[#FAF9F4] border border-[#E8EBDF] p-8 rounded-2xl text-center">
           <h2 className="text-xl font-serif font-light text-[#31583B]">
             Please login to track your complaints.
           </h2>
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 mt-5 bg-[#31583B] hover:bg-[#263D30] text-[#FAF9F4] px-6 py-2.5 rounded-full text-sm font-semibold transition"
+          >
+            Sign in
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     );
@@ -135,19 +142,19 @@ function TrackComplaint() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F3EC]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F3EC] pt-28">
         <p className="text-[#31583B]/80">Loading complaints...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F3EC] py-16 px-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-[#F5F3EC] pt-28 pb-16 md:pt-32 md:pb-20 px-6">
+      <div className="max-w-6xl 2xl:max-w-[1280px] mx-auto">
         <Reveal>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#31583B] hover:text-[#202923] transition mb-10"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#31583B] hover:text-[#202923] transition mb-8 md:mb-10"
           >
             <ArrowLeft size={16} />
             Back to home
@@ -156,14 +163,14 @@ function TrackComplaint() {
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#31583B] mb-4">
             Track Complaints
           </p>
-          <h1 className="text-4xl md:text-5xl font-serif font-light text-[#31583B] mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-light text-[#31583B] mb-3">
             Track your reports
           </h1>
-          <p className="text-[#31583B]/80 text-lg mb-10">
+          <p className="text-[#31583B]/80 text-base md:text-lg mb-8 md:mb-10">
             Check the status of your submitted complaints and stay updated on the progress.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-3 md:gap-4 mb-8">
             <div className="relative">
               <Search
                 size={18}
@@ -200,7 +207,7 @@ function TrackComplaint() {
 
         {complaints.length === 0 ? (
           <Reveal delay={0.15}>
-            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-10 text-center">
+            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-8 md:p-10 text-center">
               <h2 className="text-xl font-serif font-light text-[#31583B]">
                 No complaints found
               </h2>
@@ -211,7 +218,7 @@ function TrackComplaint() {
           </Reveal>
         ) : filteredComplaints.length === 0 ? (
           <Reveal delay={0.15}>
-            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-10 text-center">
+            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-8 md:p-10 text-center">
               <h2 className="text-xl font-serif font-light text-[#31583B]">
                 No complaints match your filters
               </h2>
@@ -221,15 +228,15 @@ function TrackComplaint() {
             </div>
           </Reveal>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-4 md:space-y-5">
             {filteredComplaints.map((complaint, index) => (
               <Reveal key={complaint._id} delay={index * 0.1}>
                 <Link
                   to={`/complaints/${complaint._id}`}
-                  className="group block bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-5 md:p-6 hover:shadow-md transition"
+                  className="group block bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-4 md:p-6 hover:shadow-md transition"
                 >
-                  <div className="flex flex-col md:flex-row md:items-center gap-6">
-                    <div className="w-full md:w-56 h-44 rounded-xl overflow-hidden bg-[#E8EBDF] shrink-0 flex items-center justify-center">
+                  <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                    <div className="w-full md:w-56 h-40 md:h-44 rounded-xl overflow-hidden bg-[#E8EBDF] shrink-0 flex items-center justify-center">
                       {complaint.image ? (
                         <img
                           src={complaint.image}
@@ -245,7 +252,7 @@ function TrackComplaint() {
                       <p className="text-xs font-medium tracking-wide text-[#31583B]/70">
                         #{complaint.complaintId}
                       </p>
-                      <h2 className="text-2xl font-serif font-light text-[#31583B] mt-1">
+                      <h2 className="text-xl md:text-2xl font-serif font-light text-[#31583B] mt-1">
                         {complaint.title}
                       </h2>
 

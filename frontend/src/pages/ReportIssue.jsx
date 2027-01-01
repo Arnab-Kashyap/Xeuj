@@ -27,7 +27,6 @@ const initialForm = {
 const inputClass =
   "w-full bg-[#F5F3EC] border border-[#D9DDD0] rounded-xl px-4 py-3 text-[#31583B] placeholder:text-[#9AA19A] focus:outline-none focus:border-[#31583B] transition";
 
-
 function Field({ label, required, children }) {
   return (
     <div>
@@ -212,12 +211,12 @@ function ReportIssue() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F3EC] py-16 px-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-[#F5F3EC] pt-28 pb-16 md:pt-32 md:pb-20 px-6">
+      <div className="max-w-6xl 2xl:max-w-[1280px] mx-auto">
         <Reveal>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#31583B] border border-[#D9DDD0] bg-[#FAF9F4] hover:border-[#31583B] rounded-full px-4 py-2 mb-10 transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#31583B] border border-[#D9DDD0] bg-[#FAF9F4] hover:border-[#31583B] rounded-full px-4 py-2 mb-8 md:mb-10 transition"
           >
             <ArrowLeft size={16} />
             Back to home
@@ -226,20 +225,20 @@ function ReportIssue() {
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#31583B] mb-4">
             Civic Reporting
           </p>
-          <h1 className="text-4xl md:text-5xl font-serif font-light text-[#31583B] mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-light text-[#31583B] mb-3">
             Report an issue.
           </h1>
-          <p className="text-[#31583B]/80 text-lg mb-12">
+          <p className="text-[#31583B]/80 text-base md:text-lg mb-8 md:mb-12">
             Help us keep your community clean, safe and better for everyone.
           </p>
         </Reveal>
 
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 items-start"
+          className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-5 md:gap-6 items-start"
         >
           <Reveal delay={0.15}>
-            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-8 space-y-7">
+            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-5 md:p-8 space-y-6 md:space-y-7">
               <Field label="Issue title" required>
                 <input
                   type="text"
@@ -253,7 +252,7 @@ function ReportIssue() {
               </Field>
 
               <Field label="Category" required>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2 md:gap-3">
                   {categories.map((cat) => {
                     const active = formData.category === cat.value;
 
@@ -262,7 +261,7 @@ function ReportIssue() {
                         key={cat.value}
                         type="button"
                         onClick={() => handleCategorySelect(cat.value)}
-                        className={`px-5 py-2.5 rounded-full text-sm border transition ${
+                        className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-sm border transition ${
                           active
                             ? "bg-[#31583B] border-[#31583B] text-[#FAF9F4]"
                             : "bg-transparent border-[#D9DDD0] text-[#31583B] hover:border-[#31583B]"
@@ -293,11 +292,11 @@ function ReportIssue() {
                 </div>
               </Field>
 
-              <div className="border-t border-[#E8EBDF] pt-7">
+              <div className="border-t border-[#E8EBDF] pt-6 md:pt-7">
                 <Field label="Add a photo (optional)">
-                  <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-[#D9DDD0] rounded-xl py-10 px-6 cursor-pointer hover:border-[#31583B] transition text-center">
+                  <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-[#D9DDD0] rounded-xl py-8 md:py-10 px-6 cursor-pointer hover:border-[#31583B] transition text-center">
                     <ImagePlus size={22} className="text-[#31583B]" />
-                    <span className="text-sm text-[#31583B]">
+                    <span className="text-sm text-[#31583B] break-all">
                       {image ? image.name : "Click to upload a photo"}
                     </span>
                     <span className="text-xs text-[#7C857C]">JPG, PNG (Max 5MB)</span>
@@ -314,7 +313,7 @@ function ReportIssue() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-[#31583B] hover:bg-[#263D30] text-[#FAF9F4] py-4 rounded-xl font-medium transition disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full bg-[#31583B] hover:bg-[#263D30] text-[#FAF9F4] py-3.5 md:py-4 rounded-xl font-medium transition disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {submitting ? "Submitting..." : "Submit Report"}
                 <ArrowRight size={18} />
@@ -323,7 +322,7 @@ function ReportIssue() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-8 space-y-6">
+            <div className="bg-[#FAF9F4] border border-[#E8EBDF] rounded-2xl p-5 md:p-8 space-y-5 md:space-y-6">
               <h2 className="text-base font-medium text-[#31583B]">Location</h2>
 
               <div className="relative">
@@ -374,14 +373,14 @@ function ReportIssue() {
                   type="button"
                   onClick={handleCurrentLocation}
                   disabled={locationLoading}
-                  className="absolute bottom-4 right-4 z-[1000] flex items-center gap-2 bg-[#FAF9F4] border border-[#E8EBDF] rounded-full px-4 py-2 text-sm text-[#31583B] shadow-sm hover:border-[#31583B] transition disabled:opacity-60"
+                  className="absolute bottom-3 right-3 md:bottom-4 md:right-4 z-[1000] flex items-center gap-2 bg-[#FAF9F4] border border-[#E8EBDF] rounded-full px-3 md:px-4 py-2 text-sm text-[#31583B] shadow-sm hover:border-[#31583B] transition disabled:opacity-60"
                 >
                   <LocateFixed size={16} />
                   {locationLoading ? "Detecting..." : "Use my location"}
                 </button>
               </div>
 
-              <div className="bg-[#E8EBDF] rounded-xl p-5 flex gap-4">
+              <div className="bg-[#E8EBDF] rounded-xl p-4 md:p-5 flex gap-4">
                 <MapPin size={18} className="text-[#31583B] mt-0.5 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs uppercase tracking-wider text-[#31583B]/70 mb-1">
